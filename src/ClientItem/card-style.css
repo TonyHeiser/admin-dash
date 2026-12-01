@@ -1,0 +1,28 @@
+.client-item {
+
+}
+
+.client-item__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 1px solid var(--text);
+  background: inherit;
+  color: var(--text);
+  padding: 5px 10px;
+  margin-bottom: 5px;
+}
+
+.client-item__btn:hover {
+  background-color: var(--text-muted);
+}
+
+.client-item__btn:active {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+.client-item:last-child .client-item__btn {
+  margin-bottom: 0;
+}

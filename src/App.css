@@ -1,0 +1,46 @@
+/* * {
+  outline: 1px solid red;
+} */
+
+.header {
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.set-theme-btn {
+  background: var(--accent);
+  font-family: inherit;
+  color: var(--text);
+  padding: 5px 10px;
+  border: 1px solid var(--text);
+  border-radius: 5px;
+}
+
+.main {
+
+}
+
+.main__container {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 10px;
+}
+
+.clients-list {
+  flex: 2;
+  padding: 10px;
+}
+
+.selected-client {
+  flex: 1;
+  border-left: 1px solid var(--text-muted);
+  padding: 10px;
+}

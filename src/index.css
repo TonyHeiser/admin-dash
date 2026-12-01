@@ -1,0 +1,49 @@
+:root {
+  --bg: #f5f6fa;
+  --text: #1e272e;
+  --text-muted: #e84118;
+  --accent: #e84118;
+}
+
+[data-theme="dark"] {
+  --bg: #1e272e;
+  --text: #f5f6fa;
+  --text-muted: #353b48;
+  --accent: #e84118;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  border: 1px solid var(--text);
+}
+
+button {
+  cursor: pointer;
+}
+
+
+
+/* 
+  white #f5f6fa
+  green1 #44bd32
+  green2 #4cd137
+  blue1 #0097e6
+  blue2 #00a8ff
+  red #e84118
+  black #1e272e
+  black2 #2f3640
+  black3 #353b48
+*/

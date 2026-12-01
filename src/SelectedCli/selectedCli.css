@@ -1,0 +1,28 @@
+.selected-cli__visit-history {
+  list-style-position: inside;
+}
+
+.selected-cli__actions {
+  display: flex;
+  gap: 5px;
+}
+
+.selected-cli__button {
+  padding: 5px 10px;
+  border: none;
+  font-weight: 700;
+  border-radius: 5px;
+}
+
+.check-btn {
+  background: #0097e6;
+}
+
+.check-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sell-btn {
+  background: #4cd137;
+}
