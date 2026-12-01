@@ -2,6 +2,16 @@
   list-style-position: inside;
 }
 
+.go-back__btn {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .go-back__btn {
+    display: inline;
+  }
+}
+
 .selected-cli__actions {
   display: flex;
   gap: 5px;
@@ -18,11 +28,13 @@
   background: #0097e6;
 }
 
-.check-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+
 
 .sell-btn {
   background: #4cd137;
+}
+
+.check-btn:disabled, .sell-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

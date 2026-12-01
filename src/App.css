@@ -44,3 +44,17 @@
   border-left: 1px solid var(--text-muted);
   padding: 10px;
 }
+
+@media screen and (max-width: 768px) {
+  .selected-client {
+    display: none;
+  }
+
+  .main__container:has(.selected-client h3) .clients-list {
+    display: none;
+  }
+
+  .main__container:has(.selected-client h3) .selected-client {
+    display: block;
+  }
+}

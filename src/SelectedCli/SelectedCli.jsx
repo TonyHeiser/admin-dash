@@ -1,6 +1,10 @@
-import "./selectedCli.css"
+import { useState } from "react";
+import "./selectedCli.css";
+import SellModal from "./SellModal/SellModal";
 
 export default function SelectedCli(props) {
+  const [isSelling, setIsSelling] = useState(false);
+
   let plan;
   let status;
   let normalOutput;
@@ -23,6 +27,7 @@ export default function SelectedCli(props) {
   }
   
   return <div className="selected-cli">
+    <button className="selected-cli go-back__btn" onClick={props.onBack}>Назад</button>
     <h3 className="selected-cli__name">{props.client.name}</h3>
     { 
       !membership ? (
@@ -45,8 +50,23 @@ export default function SelectedCli(props) {
     }
 
     <div className="selected-cli__actions">
-      <button className="selected-cli__button check-btn" onClick={props.onCheckIn} disabled={!membership || status !== "Активен"}>Отметить посещение</button>
-      <button className="selected-cli__button sell-btn">Продать</button>
+      <button 
+        className="selected-cli__button check-btn" onClick={props.onCheckIn} 
+        disabled={!membership || status !== "Активен"}>
+        Отметить посещение
+      </button>
+      <button 
+        className="selected-cli__button sell-btn"
+        disabled={membership && status === "Активен"}
+        onClick={() => setIsSelling(true)}>
+        Продать
+      </button>
     </div>
+    {isSelling && <SellModal 
+      onClose={() => setIsSelling(false)}
+      clientID={props.client.id}
+      plans={props.plans}
+      onSellMemberShip={props.onSellMemberShip}
+      />}
   </div>
 }

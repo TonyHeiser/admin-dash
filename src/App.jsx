@@ -35,6 +35,25 @@ function App() {
     }))
   }
 
+  const handleSellMemberShip = (clientID, planID) => {
+    const endDate = new Date();
+    const selectedPlan = plans.find(e => e.id === planID);
+    endDate.setDate(endDate.getDate() + selectedPlan.days)
+    setClientData(prev => prev.map(client => {
+      if (client.id !== clientID) return client;
+
+      return {
+        ...client,
+        membership: {
+          planId: selectedPlan.id,
+          endDate: endDate.toISOString().split("T")[0],
+          visitsLeft: selectedPlan.visits
+        }
+      }
+
+    }))
+  }
+
   return <>
     <header className="header">
       <div className="container header__container">
@@ -68,6 +87,8 @@ function App() {
                   client={selectedClient}
                   plans={plans}
                   onCheckIn={() => handleCheckIn(selectedClient.id)}
+                  onSellMemberShip={handleSellMemberShip}
+                  onBack={() => setSelectedClientID(null)}
                 />
           }
         </aside>
