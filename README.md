@@ -1,16 +1,109 @@
-# React + Vite
+# Fitness Club Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для управления клиентами фитнес-клуба. Позволяет просматривать информацию о клиентах, контролировать абонементы, отмечать посещения и продавать новые абонементы.
 
-Currently, two official plugins are available:
+**Демо:** https://admin-dash.tonyhzer.workers.dev/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Репозиторий:** https://github.com/TonyHeiser/admin-dash
 
-## React Compiler
+## Функциональность
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Управление клиентами
+- Просмотр списка клиентов.
+- Поиск клиентов по имени и номеру телефона.
+- Просмотр подробной информации о выбранном клиенте.
 
-## Expanding the ESLint configuration
+### Управление абонементами
+- Просмотр текущего тарифа и даты окончания абонемента.
+- Отображение статуса абонемента.
+- Отображение оставшегося количества посещений.
+- Поддержка безлимитных абонементов.
+- Продажа новых абонементов с автоматическим расчётом даты окончания.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Учёт посещений
+- Отметка посещения клиента.
+- Автоматическое списание одного занятия для абонементов с ограниченным количеством посещений.
+- Добавление даты посещения в историю.
+- Отображение истории посещений в обратном хронологическом порядке.
+
+### Интерфейс
+- Светлая и тёмная темы оформления.
+- Адаптивная вёрстка для мобильных устройств и десктопов.
+- Модальное окно продажи абонементов.
+
+## Технологии
+
+- React 19
+- JavaScript (ES6+)
+- Vite 8
+- CSS
+
+## Установка и запуск
+
+### Требования
+
+- Node.js (версия, совместимая с Vite 8).
+- npm.
+
+### Локальный запуск
+
+1. Клонировать репозиторий:
+
+   ```bash
+   git clone https://github.com/TonyHeiser/admin-dash.git
+   ```
+
+2. Перейти в директорию проекта:
+
+   ```bash
+   cd admin-dash
+   ```
+
+3. Установить зависимости:
+
+   ```bash
+   npm install
+   ```
+
+4. Запустить сервер разработки:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Открыть адрес, указанный в терминале. По умолчанию Vite использует `http://localhost:5173`.
+
+## Доступные команды
+
+| Команда | Описание |
+|---|---|
+| `npm run dev` | Запуск сервера разработки |
+| `npm run build` | Сборка проекта |
+| `npm run preview` | Локальный просмотр production-сборки |
+| `npm run lint` | Проверка кода с помощью ESLint |
+
+## Сборка проекта
+
+Для создания production-сборки выполните:
+
+```bash
+npm run build
+```
+
+Готовые файлы будут находиться в директории `dist`.
+
+Для локального просмотра собранного приложения:
+
+```bash
+npm run preview
+```
+
+## Данные
+
+Для демонстрации используются предварительно подготовленные данные клиентов и тарифов.
+
+Изменения состояния приложения хранятся в памяти во время текущей сессии. После перезагрузки страницы данные возвращаются к исходным значениям.
+
+## Лицензия
+
+Проект создан в рамках тестового задания.
