@@ -14,6 +14,12 @@
   padding: 10px;
 }
 
+.header__search-bar {
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--text);
+}
+
 .set-theme-btn {
   background: var(--accent);
   font-family: inherit;
@@ -43,6 +49,11 @@
   flex: 1;
   border-left: 1px solid var(--text-muted);
   padding: 10px;
+}
+
+.clients-list {
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
 }
 
 @media screen and (max-width: 768px) {

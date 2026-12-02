@@ -58,7 +58,7 @@ function App() {
     <header className="header">
       <div className="container header__container">
         
-        <input type="text" onChange={(event) => setSearchQuery(event.target.value)}/>
+        <input type="text" onChange={(event) => setSearchQuery(event.target.value)} className="header__search-bar" placeholder="Найти клиента"/>
       
         <button className="set-theme-btn" onClick={() => {
           setTheme(theme === "light" ? "dark" : "light");

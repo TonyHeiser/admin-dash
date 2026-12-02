@@ -1,9 +1,15 @@
 .selected-cli__visit-history {
   list-style-position: inside;
+  overflow-y: auto;
+  max-height: calc(70vh - 180px);
 }
 
 .go-back__btn {
   display: none;
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--text);
+  font-weight: 700;
 }
 
 @media screen and (max-width: 768px) {
