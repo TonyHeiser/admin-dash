@@ -27,27 +27,29 @@ export default function SelectedCli(props) {
   }
   
   return <div className="selected-cli">
-    <button className="selected-cli go-back__btn" onClick={props.onBack}>Назад</button>
-    <h3 className="selected-cli__name">{props.client.name}</h3>
-    { 
-      !membership ? (
-        <p>Нет абонемента</p>
-      ) : (
-        <>
-          <h4 className="selected-cli__plan-title">Название тарифа: {plan.title}</h4>
-          <p className="selected-cli__text end-date">Дата окончания: {normalOutput}</p>
-          <p className="selected-cli__text">Статус: {status}</p>
-          <p className="selected-cli__text visits-left">Остаток занятий: {props.client.membership.visitsLeft === null ? "Безлимит" : props.client.membership.visitsLeft}</p>
-          <ul className="selected-cli__visit-history">
-            {
-              visitHistory.map((e, index) => {
-                return <li className="selected-cli__visit-history-el" key={`${e} - ${index}`}>{e}</li>
-              })
-            }
-          </ul>
-        </>
-      )
-    }
+    <div className="selected-cli__info">
+      <button className="go-back__btn" onClick={props.onBack}>Назад</button>
+      <h3 className="selected-cli__name">{props.client.name}</h3>
+      { 
+        !membership ? (
+          <p>Нет абонемента</p>
+        ) : (
+          <>
+            <h4 className="selected-cli__plan-title">Название тарифа: {plan.title}</h4>
+            <p className="selected-cli__text end-date">Дата окончания: {normalOutput}</p>
+            <p className="selected-cli__text">Статус: {status}</p>
+            <p className="selected-cli__text visits-left">Остаток занятий: {props.client.membership.visitsLeft === null ? "Безлимит" : props.client.membership.visitsLeft}</p>
+            <ul className="selected-cli__visit-history">
+              {
+                visitHistory.map((e, index) => {
+                  return <li className="selected-cli__visit-history-el" key={`${e} - ${index}`}>{e}</li>
+                })
+              }
+            </ul>
+          </>
+        )
+      }
+    </div>
 
     <div className="selected-cli__actions">
       <button 
